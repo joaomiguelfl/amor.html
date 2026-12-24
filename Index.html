@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S + J ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at center,#FF2E7A,#B8003A);height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;font-family:'Poppins',Arial;color:white;text-align:center}
+.coracao-principal{position:relative;z-index:10;animation:pulsar 1.2s infinite}
+@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.coracao{font-size:230px;line-height:1;filter:drop-shadow(0 0 40px #FFD1E3)}
+.letras{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);font-size:58px;font-weight:900;color:white;text-shadow:0 3px 10px rgba(0,0,0,.3)}
+.letras small{font-size:28px}
+h1{font-family:'Dancing Script',cursive;font-size:48px;margin-top:-10px}
+p{font-size:16px;opacity:.95;margin-top:5px}
+button{margin-top:20px;background:white;color:#FF0066;border:none;padding:14px 28px;border-radius:30px;font-size:17px;font-weight:900}
+.mini{position:absolute;font-size:30px;animation:subir linear infinite}
+@keyframes subir{0%{transform:translateY(100vh);opacity:0}10%{opacity:1}100%{transform:translateY(-100px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="coracao-principal"><div class="coracao">❤️</div><div class="letras">S<small> + </small>J</div></div>
+<div style="position:absolute;top:68%;left:0;right:0;z-index:10">
+<h1>Sophia & João</h1>
+<p>Feitos um para o outro ✨</p>
+<button onclick="explodir()">Aperta aqui ❤️</button>
+<p id="msg" style="margin-top:15px;font-weight:700"></p>
+</div>
+<script>
+function criar(){
+ let c=document.createElement("div");c.className="mini";
+ c.innerHTML=["❤️","💖","💕","✨","💗"][Math.floor(Math.random()*5)];
+ c.style.left=Math.random()*100+"vw";c.style.animationDuration=(Math.random()*3+3)+"s";
+ c.style.fontSize=(Math.random()*25+20)+"px";document.body.appendChild(c);
+ setTimeout(()=>c.remove(),6000);
+}
+setInterval(criar,300);
+let frases=["Você é a melhor parte do meu dia ❤️","S + J para sempre! 💖","Te amo mais a cada segundo ✨","Você é meu lugar favorito 💕"];
+let i=0;
+function explodir(){document.getElementById("msg").innerHTML=frases[i%frases.length];i++;for(let k=0;k<20;k++)criar();}
+</script>
+</body>
+</html>
